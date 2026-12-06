@@ -136,6 +136,11 @@ def render_brief_markdown(ctx: BriefContext, prose: BriefProse | None) -> str:
         lines += [
             "",
             "## Relevant case study",
-            f"- {ctx.case_study.title}: {ctx.case_study.text} ({ctx.case_study.url})",
+            "- "
+            + (
+                f"{ctx.case_study.title} ({ctx.case_study.url})"
+                if ctx.case_study.text.strip() in ("", ctx.case_study.title.strip())
+                else f"{ctx.case_study.title}: {ctx.case_study.text} ({ctx.case_study.url})"
+            ),
         ]
     return "\n".join(lines)

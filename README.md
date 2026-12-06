@@ -13,8 +13,21 @@ How it is built is specified in [CLAUDE.md](CLAUDE.md) (the source of truth).
 > hand-labelled filings (reported per field), top 25 ranked with page-level evidence, 10
 > briefs and 10 signal-triggered drafts, all synced to HubSpot and visible on a live dashboard.
 
-**Status: not yet measured.** The pipeline is built and tested against a synthetic fixture
-filing; the real numbers need the owner inputs listed below. Report real numbers only.
+**Status: measured on SYNTHETIC data only (2026-12-07).** Real BRSR numbers are still to come.
+
+On 10 fictional BRSR-style filings (`scripts/make_mock_data.py`; ground-truth labels come from
+the same source data), extraction with `gemini-3.5-flash-lite`, prompts v2 and page selection
+ps-v2 scored **94.3% overall**, and **100% on every field for the 9 filings with a text
+layer**. All 12 misses are the one scanned filing, which needs Tesseract OCR (not installed).
+Prompts v1 scored 91.9% (see `docs/eval_log.md`). From the same run: 10 accounts ranked, 4 ESG
+page announcements detected and classified, and 4 `act_now` briefs and drafts passed
+validation (`pending_review`). The HubSpot sync is ready but waits for the `radar_*`
+properties. These are synthetic numbers: they show the pipeline works end to end, not real
+accuracy.
+
+Reproduce: `python scripts/make_mock_data.py`, then
+`radar ingest filings --list data/mock/universe.csv` and the commands below. Serve
+`data/mock/web` on 127.0.0.1:8765 for the ESG pages; `--esg-version 2` publishes the news.
 
 ## Pipeline
 
@@ -73,7 +86,7 @@ docker compose --profile test up -d postgres_test   # throwaway DB on port 5433
 .venv\Scripts\pytest --cov=radar
 ```
 
-353 tests: unit tests for unit normalization, quote-on-page validation, range and
+371 tests: unit tests for unit normalization, quote-on-page validation, range and
 cross-field checks, every scoring band and its boundaries, golden reason strings, timing
 decay, the priority matrix, dedupe keys, the draft word-count and number-matching validators,
 the LLM wrapper (cache, retries, quota stop, repair retries) and the HubSpot client; and
@@ -82,19 +95,24 @@ twice to prove idempotency, plus every CLI command and every dashboard page. Hub
 and the web are always mocked in tests. Coverage: 93% overall; `scoring/` 99%,
 `briefs/validation.py` 99%.
 
-## Owner inputs still needed (CLAUDE.md 18)
+## Owner inputs still needed
 
-1. **`docs/facilio_value_props.md`** — module names and claims copied from Facilio's public
-   site, with URLs, then `approved_by`/`approved_on`. Briefs and drafts refuse to run until then.
-2. **Target sectors and fit weights** — `docs/scoring.md` uses the CLAUDE.md starting values.
-3. **`data/universe.csv`** — the 100 companies (or the selection criteria, `docs/universe.md`).
-4. **Dashboard framework** — Streamlit is built; say if you want Next.js instead.
-5. **Verified free-tier limits** in `docs/quotas.md`, then the ceilings in `.env`.
-6. **A news source that robots.txt allows** — Google News blocks `/rss/search` for all bots
-   (see `docs/signal_taxonomy.md`); the news signal skips until a replacement is chosen.
-7. **HubSpot**: create the private app and the seven `radar_*` properties by hand
-   (`docs/hubspot_setup.md`).
-8. **10 hand-labelled filings** (`data/eval/README.md`) for the accuracy number.
+Done on 2026-12-07 (delegated in chat): Gemini configured (`docs/quotas.md`), value props
+written from facilio.com with URLs (`docs/facilio_value_props.md`, please skim and put your
+name in `approved_by`), fit-v1 weights confirmed, news source switched to Bing News RSS
+(Google News blocks bots in robots.txt), Streamlit kept as the dashboard.
+
+Still needed:
+1. **HubSpot properties.** Create the seven `radar_*` company properties by hand
+   (`docs/hubspot_setup.md`), then run `radar sync hubspot --all --check-properties`. A real
+   sync would also create the fictional mock companies in your CRM, so run it on real data
+   or a test portal.
+2. **Real filings.** Put the 100 companies in `data/universe.csv` (`docs/universe.md`), plus
+   10 hand-labelled real filings for the real accuracy number.
+3. **Gemini daily limit.** Read your project's real limits at
+   https://aistudio.google.com/rate-limit and adjust `LLM_DAILY_REQUEST_LIMIT` (currently a
+   conservative 200).
+4. **Optional:** install Tesseract for scanned PDFs; add Adzuna keys for the jobs signal.
 
 ## Layout
 

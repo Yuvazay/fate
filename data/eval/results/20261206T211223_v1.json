@@ -1,0 +1,406 @@
+{
+  "prompt_version": "v1",
+  "models": [
+    "gemini-3.5-flash-lite",
+    "rules"
+  ],
+  "page_selection_version": "ps-v1",
+  "label_set_hash": "92d835a70fee",
+  "n_docs": 10,
+  "overall": 91.9,
+  "per_field": {
+    "assurance_status": {
+      "n": 10,
+      "accuracy": 80.0,
+      "status_accuracy": 80.0,
+      "value_accuracy": null,
+      "page_accuracy": 100.0
+    },
+    "data_collection_notes": {
+      "n": 10,
+      "accuracy": 90.0,
+      "status_accuracy": 90.0,
+      "value_accuracy": null,
+      "page_accuracy": 50.0
+    },
+    "energy_intensity": {
+      "n": 10,
+      "accuracy": 90.0,
+      "status_accuracy": 90.0,
+      "value_accuracy": 90.0,
+      "page_accuracy": 90.0
+    },
+    "facility_count_international": {
+      "n": 10,
+      "accuracy": 90.0,
+      "status_accuracy": 90.0,
+      "value_accuracy": 90.0,
+      "page_accuracy": 90.0
+    },
+    "facility_count_national": {
+      "n": 10,
+      "accuracy": 90.0,
+      "status_accuracy": 90.0,
+      "value_accuracy": 90.0,
+      "page_accuracy": 90.0
+    },
+    "facility_count_offices": {
+      "n": 10,
+      "accuracy": 90.0,
+      "status_accuracy": 90.0,
+      "value_accuracy": 50.0,
+      "page_accuracy": 50.0
+    },
+    "facility_count_plants": {
+      "n": 10,
+      "accuracy": 90.0,
+      "status_accuracy": 90.0,
+      "value_accuracy": 50.0,
+      "page_accuracy": 50.0
+    },
+    "facility_count_total": {
+      "n": 10,
+      "accuracy": 100.0,
+      "status_accuracy": 100.0,
+      "value_accuracy": 100.0,
+      "page_accuracy": 100.0
+    },
+    "green_building_certification": {
+      "n": 10,
+      "accuracy": 100.0,
+      "status_accuracy": 100.0,
+      "value_accuracy": null,
+      "page_accuracy": 100.0
+    },
+    "iso_14001": {
+      "n": 10,
+      "accuracy": 100.0,
+      "status_accuracy": 100.0,
+      "value_accuracy": 100.0,
+      "page_accuracy": 100.0
+    },
+    "iso_45001": {
+      "n": 10,
+      "accuracy": 100.0,
+      "status_accuracy": 100.0,
+      "value_accuracy": 100.0,
+      "page_accuracy": 100.0
+    },
+    "iso_50001": {
+      "n": 10,
+      "accuracy": 100.0,
+      "status_accuracy": 100.0,
+      "value_accuracy": 100.0,
+      "page_accuracy": 100.0
+    },
+    "renewable_energy_consumption": {
+      "n": 10,
+      "accuracy": 90.0,
+      "status_accuracy": 90.0,
+      "value_accuracy": 90.0,
+      "page_accuracy": 90.0
+    },
+    "scope1_emissions": {
+      "n": 10,
+      "accuracy": 90.0,
+      "status_accuracy": 90.0,
+      "value_accuracy": 90.0,
+      "page_accuracy": 90.0
+    },
+    "scope2_emissions": {
+      "n": 10,
+      "accuracy": 90.0,
+      "status_accuracy": 90.0,
+      "value_accuracy": 90.0,
+      "page_accuracy": 90.0
+    },
+    "sector": {
+      "n": 10,
+      "accuracy": 90.0,
+      "status_accuracy": 90.0,
+      "value_accuracy": null,
+      "page_accuracy": 90.0
+    },
+    "states_countries_of_operation": {
+      "n": 10,
+      "accuracy": 90.0,
+      "status_accuracy": 90.0,
+      "value_accuracy": null,
+      "page_accuracy": 90.0
+    },
+    "sustainability_targets": {
+      "n": 10,
+      "accuracy": 90.0,
+      "status_accuracy": 90.0,
+      "value_accuracy": null,
+      "page_accuracy": 87.5
+    },
+    "total_energy_consumption": {
+      "n": 10,
+      "accuracy": 90.0,
+      "status_accuracy": 90.0,
+      "value_accuracy": 90.0,
+      "page_accuracy": 90.0
+    },
+    "waste_generated": {
+      "n": 10,
+      "accuracy": 90.0,
+      "status_accuracy": 90.0,
+      "value_accuracy": 90.0,
+      "page_accuracy": 90.0
+    },
+    "water_withdrawal": {
+      "n": 10,
+      "accuracy": 90.0,
+      "status_accuracy": 90.0,
+      "value_accuracy": 90.0,
+      "page_accuracy": 90.0
+    }
+  },
+  "miss_counts": {
+    "wrong_page": 13,
+    "false_null": 2,
+    "label_error": 2
+  },
+  "misses": [
+    {
+      "field_name": "facility_count_offices",
+      "status_match": false,
+      "value_match": false,
+      "page_match": false,
+      "correct": false,
+      "miss_reason": "false_null",
+      "reason_auto": true,
+      "detail": "value present on p.2 but status not_found",
+      "extracted_value": null,
+      "label_value": "24",
+      "extracted_page": 2,
+      "label_page": 2
+    },
+    {
+      "field_name": "facility_count_plants",
+      "status_match": false,
+      "value_match": false,
+      "page_match": false,
+      "correct": false,
+      "miss_reason": "false_null",
+      "reason_auto": true,
+      "detail": "value present on p.2 but status not_found",
+      "extracted_value": null,
+      "label_value": "0",
+      "extracted_page": 2,
+      "label_page": 2
+    },
+    {
+      "field_name": "data_collection_notes",
+      "status_match": false,
+      "value_match": null,
+      "page_match": false,
+      "correct": false,
+      "miss_reason": "wrong_page",
+      "reason_auto": true,
+      "detail": "labelled page 6 not among pages sent []",
+      "extracted_value": null,
+      "label_value": "Water consumption data for 6 hospitals is estimated based on billing records.",
+      "extracted_page": null,
+      "label_page": 6
+    },
+    {
+      "field_name": "assurance_status",
+      "status_match": false,
+      "value_match": null,
+      "page_match": null,
+      "correct": false,
+      "miss_reason": "label_error",
+      "reason_auto": true,
+      "detail": "extracted value passed quote-on-page validation; check the label",
+      "extracted_value": "The BRSR has not been independently assessed for this financial year.",
+      "label_value": null,
+      "extracted_page": 6,
+      "label_page": null
+    },
+    {
+      "field_name": "assurance_status",
+      "status_match": false,
+      "value_match": null,
+      "page_match": null,
+      "correct": false,
+      "miss_reason": "label_error",
+      "reason_auto": true,
+      "detail": "extracted value passed quote-on-page validation; check the label",
+      "extracted_value": "not been independently assessed",
+      "label_value": null,
+      "extracted_page": 6,
+      "label_page": null
+    },
+    {
+      "field_name": "energy_intensity",
+      "status_match": false,
+      "value_match": false,
+      "page_match": false,
+      "correct": false,
+      "miss_reason": "wrong_page",
+      "reason_auto": true,
+      "detail": "labelled page 4 not among pages sent []",
+      "extracted_value": null,
+      "label_value": "0.011",
+      "extracted_page": null,
+      "label_page": 4
+    },
+    {
+      "field_name": "facility_count_international",
+      "status_match": false,
+      "value_match": false,
+      "page_match": false,
+      "correct": false,
+      "miss_reason": "wrong_page",
+      "reason_auto": true,
+      "detail": "labelled page 2 not among pages sent []",
+      "extracted_value": null,
+      "label_value": "Nil",
+      "extracted_page": null,
+      "label_page": 2
+    },
+    {
+      "field_name": "facility_count_national",
+      "status_match": false,
+      "value_match": false,
+      "page_match": false,
+      "correct": false,
+      "miss_reason": "wrong_page",
+      "reason_auto": true,
+      "detail": "labelled page 2 not among pages sent []",
+      "extracted_value": null,
+      "label_value": "27",
+      "extracted_page": null,
+      "label_page": 2
+    },
+    {
+      "field_name": "renewable_energy_consumption",
+      "status_match": false,
+      "value_match": false,
+      "page_match": false,
+      "correct": false,
+      "miss_reason": "wrong_page",
+      "reason_auto": true,
+      "detail": "labelled page 4 not among pages sent []",
+      "extracted_value": null,
+      "label_value": "35,500",
+      "extracted_page": null,
+      "label_page": 4
+    },
+    {
+      "field_name": "scope1_emissions",
+      "status_match": false,
+      "value_match": false,
+      "page_match": false,
+      "correct": false,
+      "miss_reason": "wrong_page",
+      "reason_auto": true,
+      "detail": "labelled page 5 not among pages sent []",
+      "extracted_value": null,
+      "label_value": "900",
+      "extracted_page": null,
+      "label_page": 5
+    },
+    {
+      "field_name": "scope2_emissions",
+      "status_match": false,
+      "value_match": false,
+      "page_match": false,
+      "correct": false,
+      "miss_reason": "wrong_page",
+      "reason_auto": true,
+      "detail": "labelled page 5 not among pages sent []",
+      "extracted_value": null,
+      "label_value": "25,600",
+      "extracted_page": null,
+      "label_page": 5
+    },
+    {
+      "field_name": "sector",
+      "status_match": false,
+      "value_match": null,
+      "page_match": false,
+      "correct": false,
+      "miss_reason": "wrong_page",
+      "reason_auto": true,
+      "detail": "labelled page 2 not among pages sent []",
+      "extracted_value": null,
+      "label_value": "Development and leasing of warehousing and logistics parks",
+      "extracted_page": null,
+      "label_page": 2
+    },
+    {
+      "field_name": "states_countries_of_operation",
+      "status_match": false,
+      "value_match": null,
+      "page_match": false,
+      "correct": false,
+      "miss_reason": "wrong_page",
+      "reason_auto": true,
+      "detail": "labelled page 2 not among pages sent []",
+      "extracted_value": null,
+      "label_value": "5 states in India",
+      "extracted_page": null,
+      "label_page": 2
+    },
+    {
+      "field_name": "sustainability_targets",
+      "status_match": false,
+      "value_match": null,
+      "page_match": false,
+      "correct": false,
+      "miss_reason": "wrong_page",
+      "reason_auto": true,
+      "detail": "labelled page 6 not among pages sent []",
+      "extracted_value": null,
+      "label_value": "net zero by 2040",
+      "extracted_page": null,
+      "label_page": 6
+    },
+    {
+      "field_name": "total_energy_consumption",
+      "status_match": false,
+      "value_match": false,
+      "page_match": false,
+      "correct": false,
+      "miss_reason": "wrong_page",
+      "reason_auto": true,
+      "detail": "labelled page 4 not among pages sent []",
+      "extracted_value": null,
+      "label_value": "1,42,000",
+      "extracted_page": null,
+      "label_page": 4
+    },
+    {
+      "field_name": "waste_generated",
+      "status_match": false,
+      "value_match": false,
+      "page_match": false,
+      "correct": false,
+      "miss_reason": "wrong_page",
+      "reason_auto": true,
+      "detail": "labelled page 5 not among pages sent []",
+      "extracted_value": null,
+      "label_value": "640",
+      "extracted_page": null,
+      "label_page": 5
+    },
+    {
+      "field_name": "water_withdrawal",
+      "status_match": false,
+      "value_match": false,
+      "page_match": false,
+      "correct": false,
+      "miss_reason": "wrong_page",
+      "reason_auto": true,
+      "detail": "labelled page 5 not among pages sent []",
+      "extracted_value": null,
+      "label_value": "2,10,000",
+      "extracted_page": null,
+      "label_page": 5
+    }
+  ],
+  "skipped_files": []
+}

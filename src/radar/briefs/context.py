@@ -97,6 +97,11 @@ def _found(ev: EvidenceMap, name: str) -> FieldEvidence | None:
     return e if e is not None and e.found else None
 
 
+def _clip(text: str, limit: int) -> str:
+    text = " ".join(text.split())
+    return text if len(text) <= limit else text[: limit - 3].rstrip() + "..."
+
+
 def _ids(*evs: FieldEvidence) -> list[int]:
     return [e.id for e in evs if e.id is not None]
 
@@ -293,8 +298,8 @@ def map_pain_points(ev: EvidenceMap) -> list[PainPoint]:
         points.append(
             PainPoint(
                 "data_collection",
-                "The filing states that some operational data is compiled "
-                "manually or is incomplete",
+                # Quote the filing's own statement rather than paraphrasing it.
+                f'The filing says: "{_clip(notes.value or "", 160)}"',
                 _ids(notes),
             )
         )

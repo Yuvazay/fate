@@ -14,6 +14,7 @@ from sqlalchemy.orm import Session
 from radar.db.models import Brief, Company, Draft, ExtractedField, Filing, Signal
 from radar.db.repo import latest_fit_score, primary_filing, to_signal_record
 from radar.pipeline import funnel, latest_priority, ranked_companies
+from radar.scoring.config import SECTOR_DISPLAY
 from radar.scoring.timing import signal_age_days, signal_timing
 
 STATUS_LABEL = {
@@ -22,6 +23,15 @@ STATUS_LABEL = {
     "not_disclosed": "not disclosed",
     "ambiguous": "ambiguous",
 }
+
+
+def scored_sector(breakdown: dict[str, Any] | None) -> str | None:
+    """Sector label the fit score used (from the filing, else the universe list)."""
+    for f in (breakdown or {}).get("factors", []):
+        if f.get("factor") == "sector":
+            label = (f.get("inputs") or {}).get("normalized")
+            return SECTOR_DISPLAY.get(label, label) if label else None
+    return None
 
 
 def funnel_rows(s: Session) -> list[dict[str, Any]]:
@@ -52,7 +62,7 @@ def ranked_rows(s: Session, now: datetime, limit: int = 25) -> list[dict[str, An
             {
                 "company_id": company.id,
                 "company": company.name,
-                "sector": company.sector or "not found",
+                "sector": scored_sector(fit.breakdown) or company.sector or "not found",
                 "fit_score": fit.fit_score,
                 "tier": fit.tier,
                 "priority": prio.priority if prio else "not computed",

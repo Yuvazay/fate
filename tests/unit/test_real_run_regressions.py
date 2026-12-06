@@ -57,3 +57,26 @@ def test_not_assessed_is_not_an_assurance_pain_point() -> None:
     assert map_pain_points(negative) == []
     positive = evmap(ev("assurance_status", value="Reasonable assurance by Example LLP"))
     assert [p.need for p in map_pain_points(positive)] == ["audit_trail"]
+
+
+def test_data_collection_pain_point_quotes_the_filing() -> None:
+    note = "Water consumption data for 6 hospitals is estimated based on billing records."
+    points = map_pain_points(evmap(ev("data_collection_notes", value=note, page=6, id=3)))
+    assert points[0].need == "data_collection" and points[0].evidence_ids == [3]
+    assert points[0].text == f'The filing says: "{note}"'
+
+
+def test_dashboard_sector_comes_from_the_scored_breakdown() -> None:
+    from radar.dashboard_data import scored_sector
+
+    m = evmap(ev("sector", value="Banking and financial services", page=2))
+    assert scored_sector(compute_fit(m).breakdown_json()) == "BFSI"
+    assert scored_sector(compute_fit({}).breakdown_json()) is None
+    assert scored_sector(None) is None
+
+
+def test_case_study_title_not_repeated() -> None:
+    from radar.pipeline import case_study_line
+
+    assert case_study_line("T", "T", "https://x.test") == "T (https://x.test)"
+    assert case_study_line("T", "Summary", "https://x.test") == "T: Summary (https://x.test)"

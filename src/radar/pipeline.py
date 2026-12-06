@@ -530,6 +530,13 @@ def generate_draft_for(
     }
 
 
+def case_study_line(title: str, text: str, url: str) -> str:
+    """'title: summary (url)', or 'title (url)' when the summary is just the title."""
+    if not text or text.strip() == title.strip():
+        return f"{title} ({url})"
+    return f"{title}: {text} ({url})"
+
+
 def brief_markdown_from_row(s: Session, brief: Brief) -> str:
     """Render a stored brief (used for HubSpot task bodies and the dashboard)."""
     company = s.get(Company, brief.company_id)
@@ -557,7 +564,11 @@ def brief_markdown_from_row(s: Session, brief: Brief) -> str:
         lines += [f"{i}. {q}" for i, q in enumerate(brief.discovery_questions, 1)]
     if brief.case_study:
         cs = brief.case_study
-        lines += ["", "## Relevant case study", f"- {cs['title']}: {cs['text']} ({cs['url']})"]
+        lines += [
+            "",
+            "## Relevant case study",
+            f"- {case_study_line(cs['title'], cs['text'], cs['url'])}",
+        ]
     return "\n".join(lines)
 
 
