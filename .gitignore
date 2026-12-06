@@ -1,0 +1,36 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# raw and derived data (originals are never committed)
+data/filings/*
+!data/filings/.gitkeep
+data/text_cache/*
+!data/text_cache/.gitkeep
+data/llm_cache/
+data/http_cache/
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# local claude settings
+.claude/settings.local.json
