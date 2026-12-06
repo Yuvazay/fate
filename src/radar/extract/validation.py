@@ -32,7 +32,12 @@ class ValidationOutcome:
 
 
 def normalize_for_match(text: str) -> str:
-    """NFKC (fixes ligatures like 'ﬁ'), unify quotes/dashes, lowercase, collapse whitespace."""
+    """NFKC (fixes ligatures like 'ﬁ'), unify quotes/dashes, lowercase, collapse whitespace.
+
+    Table-cell separators ('|') count as whitespace: PDF text puts each cell on its own line
+    while a quote of a table row naturally joins the cells, and the separator is layout, not
+    content. Every character of every cell must still match in order.
+    """
     text = unicodedata.normalize("NFKC", text)
     text = (
         text.replace("‘", "'")
@@ -42,6 +47,7 @@ def normalize_for_match(text: str) -> str:
         .replace("–", "-")
         .replace("—", "-")
         .replace("­", "")
+        .replace("|", " ")
     )
     return re.sub(r"\s+", " ", text).strip().lower()
 

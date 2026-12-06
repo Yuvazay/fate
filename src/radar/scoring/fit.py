@@ -89,7 +89,10 @@ def _missing_word(ev: EvidenceMap, name: str) -> str:
 
 
 def _fmt_number(x: Decimal) -> str:
-    """Integers ≥ 10 without decimals, else one decimal (two below 1). Half-up rounding."""
+    """Integers ≥ 10 without decimals, else one decimal (two below 1). Half-up rounding.
+    Exactly zero is written "0"."""
+    if x == 0:
+        return "0"
     if x >= 10:
         q = x.quantize(Decimal(1), ROUND_HALF_UP)
         return f"{q:,.0f}"

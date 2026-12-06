@@ -78,9 +78,13 @@ def detect_printed_page(text: str) -> str | None:
 
 
 def looks_tabular(text: str) -> bool:
-    """Heuristic: at least five lines with two or more numbers (BRSR indicator tables)."""
-    numeric_lines = sum(1 for ln in text.splitlines() if len(re.findall(r"\d[\d,.]*", ln)) >= 2)
-    return numeric_lines >= 5
+    """Heuristic for BRSR indicator tables: at least five lines with two or more numbers, or
+    (PyMuPDF often emits one table cell per line) at least six lines that are only a number
+    or a nil marker."""
+    lines = [ln.strip() for ln in text.splitlines()]
+    multi = sum(1 for ln in lines if len(re.findall(r"\d[\d,.]*", ln)) >= 2)
+    single = sum(1 for ln in lines if re.fullmatch(r"[\d,.]+|nil|-|na", ln, re.IGNORECASE))
+    return multi >= 5 or single >= 6
 
 
 def _tables_to_text(tables: list[list[list[str | None]]]) -> str:

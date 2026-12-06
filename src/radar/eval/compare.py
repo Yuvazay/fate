@@ -146,14 +146,14 @@ def _categorize(
 ) -> tuple[str, str]:
     notes = (ev.validation_notes or "") if ev else ""
     if label.status == "found" and (ev is None or ev.status != "found"):
+        if label.page is not None and label.page in ctx.ocr_pages:
+            return "ocr", f"labelled page {label.page} needed OCR (text missing or OCR'd)"
         if (
             label.page is not None
             and ctx.pages_sent is not None
             and label.page not in ctx.pages_sent
         ):
             return "wrong_page", f"labelled page {label.page} not among pages sent {ctx.pages_sent}"
-        if label.page is not None and label.page in ctx.ocr_pages:
-            return "ocr", f"labelled page {label.page} is OCR text"
         return (
             "false_null",
             f"value present on p.{label.page} but status {ev.status if ev else 'missing'}",

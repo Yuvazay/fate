@@ -7,6 +7,7 @@ citation in them is exactly an evidence value.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from decimal import Decimal
 from typing import Any
@@ -21,6 +22,8 @@ from radar.scoring.fit import _fmt_number, normalize_sector, resolve_facilities
 HIGH_ENERGY_GJ = Decimal(180_000)  # >= 50 GWh (the 15-point energy band)
 LOW_RENEWABLE_PCT = Decimal(30)
 MANY_FACILITIES = 21
+# "has not been independently assessed", "no assurance obtained", ...
+NEGATED_ASSURANCE = r"\b(not|no|nil|none)\b.{0,40}\b(assur|assess|audit)"
 
 
 @dataclass
@@ -297,7 +300,11 @@ def map_pain_points(ev: EvidenceMap) -> list[PainPoint]:
         )
 
     assurance = _found(ev, "assurance_status")
-    if assurance is not None:
+    # Defence in depth: "has not been independently assessed" is the absence of assurance.
+    negated = assurance is not None and re.search(
+        NEGATED_ASSURANCE, assurance.value or "", re.IGNORECASE
+    )
+    if assurance is not None and not negated:
         points.append(
             PainPoint(
                 "audit_trail",
