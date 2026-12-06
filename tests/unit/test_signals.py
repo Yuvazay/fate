@@ -102,7 +102,32 @@ def test_parse_feed_sorted_newest_first() -> None:
 def test_news_query() -> None:
     q = build_query("Acme Ltd")
     assert q.startswith('"Acme Ltd" (') and '"net zero"' in q
-    assert build_news_url("Acme").startswith("https://news.google.com/rss/search?q=")
+    assert build_news_url("Acme").startswith("https://www.bing.com/news/search?format=rss&q=")
+    assert build_news_url("Acme", "google_news").startswith("https://news.google.com/rss/")
+    with pytest.raises(ValueError):
+        build_news_url("Acme", "yahoo")
+
+
+def test_unwrap_bing_redirect() -> None:
+    from radar.signals.news import unwrap_link
+
+    wrapped = (
+        "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=x&"
+        "url=https%3a%2f%2fwww.example.com%2fstory%3fid%3d1&c=1"
+    )
+    assert unwrap_link(wrapped) == "https://www.example.com/story?id=1"
+    assert unwrap_link("https://www.example.com/a") == "https://www.example.com/a"
+    assert (
+        unwrap_link("http://www.bing.com/news/apiclick.aspx?url=javascript:x")
+        == "http://www.bing.com/news/apiclick.aspx?url=javascript:x"
+    )
+    assert unwrap_link(None) is None
+    feed = (
+        b"<rss><channel><item><title>T</title><link>"
+        + wrapped.replace("&", "&amp;").encode()
+        + b"</link></item></channel></rss>"
+    )
+    assert parse_feed(feed)[0].url == "https://www.example.com/story?id=1"
 
 
 # ------------------------------------------------------------------ esg diff -------------

@@ -233,3 +233,21 @@ def test_build_client_from_settings(tmp_path: Path) -> None:
     )  # type: ignore[call-arg]
     with pytest.raises(QuotaNotConfiguredError):
         build_client(st2, InMemoryUsage())
+
+
+def test_min_interval_paces_requests() -> None:
+    t = [100.0]
+    sleeps: list[float] = []
+    c = LLMClient(
+        FakeProvider([{"x": 1}, {"x": 2}]),
+        default_model="m",
+        usage=InMemoryUsage(),
+        daily_limit=10,
+        sleep=sleeps.append,
+        min_interval=4.0,
+        clock=lambda: t[0],
+    )
+    c.generate_json("a", Answer)
+    t[0] += 1.0
+    c.generate_json("b", Answer)
+    assert sleeps == [3.0]

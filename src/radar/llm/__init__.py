@@ -30,6 +30,7 @@ def build_client(settings: Settings, usage: UsageTracker) -> LLMClient:
         usage=usage,
         daily_limit=settings.llm_daily_request_limit or None,
         cache=DiskCache(settings.llm_cache_dir),
+        min_interval=settings.llm_min_interval_seconds,
     )
 
 

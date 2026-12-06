@@ -35,6 +35,9 @@ class Settings(BaseSettings):
     ollama_base_url: str = "http://localhost:11434"
     llm_model: str = ""
     hubspot_private_app_token: SecretStr | None = None
+    # HubSpot "service key" (Development > Keys > Service keys). Sent as a Bearer token, like
+    # a private-app token; used in preference to it when both are set.
+    hubspot_service_key: SecretStr | None = None
     adzuna_app_id: SecretStr | None = None
     adzuna_app_key: SecretStr | None = None
     user_agent: str = DEFAULT_USER_AGENT
@@ -48,6 +51,11 @@ class Settings(BaseSettings):
 
     # Seconds between requests to the same host when scraping public pages.
     http_min_interval_seconds: float = Field(default=3.0, ge=0)
+    # Minimum seconds between LLM requests (keeps under a free tier's per-minute limit).
+    llm_min_interval_seconds: float = Field(default=0.0, ge=0)
+    # News source for the signal watcher: "bing" (Bing News RSS) or "google_news"
+    # (blocked by news.google.com/robots.txt; kept so the check is visible, see docs).
+    news_source: Literal["bing", "google_news"] = "bing"
 
     # Optional public base URL of the dashboard, used for the radar_brief_url property.
     dashboard_base_url: str = ""
@@ -85,6 +93,13 @@ class Settings(BaseSettings):
     @property
     def value_props_path(self) -> Path:
         return self.docs_dir / "facilio_value_props.md"
+
+    def hubspot_token(self) -> str:
+        """Service key if set, else the private-app token, else ''. Never logged."""
+        for secret in (self.hubspot_service_key, self.hubspot_private_app_token):
+            if secret is not None and secret.get_secret_value():
+                return secret.get_secret_value()
+        return ""
 
 
 @lru_cache(maxsize=1)

@@ -118,3 +118,17 @@ def test_env_example_has_no_secret_values() -> None:
     for line in text.splitlines():
         if any(k in line for k in ("_KEY=", "_TOKEN=", "_APP_ID=")):
             assert line.split("=", 1)[1].strip() == "", line
+
+
+def test_hubspot_token_prefers_service_key(tmp_path: Path) -> None:
+    env = tmp_path / ".env"
+    env.write_text(
+        "HUBSPOT_PRIVATE_APP_TOKEN=old\nHUBSPOT_SERVICE_KEY=pat-na1-new\n", encoding="utf-8"
+    )
+    st = Settings(_env_file=str(env))  # type: ignore[call-arg]
+    assert st.hubspot_token() == "pat-na1-new" and "pat-na1-new" not in repr(st)
+    env.write_text("HUBSPOT_PRIVATE_APP_TOKEN=old\n", encoding="utf-8")
+    assert Settings(_env_file=str(env)).hubspot_token() == "old"  # type: ignore[call-arg]
+    env.write_text("", encoding="utf-8")
+    assert Settings(_env_file=str(env)).hubspot_token() == ""  # type: ignore[call-arg]
+    assert Settings(_env_file=str(env)).news_source == "bing"  # type: ignore[call-arg]

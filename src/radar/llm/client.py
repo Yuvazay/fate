@@ -99,6 +99,8 @@ class LLMClient:
         daily_limit: int | None,
         cache: DiskCache | NullCache | None = None,
         sleep: Callable[[float], None] = time.sleep,
+        min_interval: float = 0.0,
+        clock: Callable[[], float] = time.monotonic,
     ) -> None:
         if not default_model:
             raise LLMRequestError("LLM_MODEL is not set; choose a free-tier or local model")
@@ -113,6 +115,9 @@ class LLMClient:
         self.quota = DailyQuota(provider.name, daily_limit if provider.metered else None, usage)
         self.cache = cache or NullCache()
         self._sleep = sleep
+        self._clock = clock
+        self._min_interval = min_interval
+        self._last_request: float | None = None
         self.requests_made = 0
         self.cache_hits = 0
 
@@ -185,6 +190,7 @@ class LLMClient:
                     f"daily ceiling of {self.quota.limit} requests reached for "
                     f"{self.provider.name}; stopping. Resume tomorrow."
                 )
+            self._pace()
             try:
                 self.requests_made += 1
                 resp = self.provider.complete(prompt, model=model, temperature=temperature)
@@ -212,6 +218,14 @@ class LLMClient:
             )
             return resp.text
         raise TransientError("unreachable")  # pragma: no cover
+
+    def _pace(self) -> None:
+        """Keep at least ``min_interval`` seconds between requests (free-tier RPM)."""
+        if self._min_interval > 0 and self._last_request is not None:
+            wait = self._min_interval - (self._clock() - self._last_request)
+            if wait > 0:
+                self._sleep(wait)
+        self._last_request = self._clock()
 
     @staticmethod
     def _backoff(attempt: int, retry_after: float | None) -> float:

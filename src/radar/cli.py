@@ -510,6 +510,7 @@ def signals_run(
             cache_dir=st.http_cache_dir,
             sources=sources,
             dry_run=dry_run,
+            news_source=st.news_source,
         )
         h.summary = _summary(result)
         h.summary["notes"] = notes
@@ -613,11 +614,7 @@ def sync_hubspot_cmd(
             client = ctx.hubspot_factory(ctx)
         elif not dry_run or check_properties:
             client = HubSpotClient(
-                (
-                    st.hubspot_private_app_token.get_secret_value()
-                    if st.hubspot_private_app_token
-                    else ""
-                ),
+                st.hubspot_token(),
                 usage=ctx.usage,
                 daily_limit=st.hubspot_daily_request_limit,
             )

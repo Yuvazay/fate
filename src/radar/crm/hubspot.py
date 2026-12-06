@@ -1,4 +1,5 @@
-"""Minimal HubSpot CRM v3 client for the free CRM (private-app token).
+"""Minimal HubSpot CRM v3 client for the free CRM (service key or private-app token,
+both sent as ``Authorization: Bearer``).
 
 Scope of what this client may do (CLAUDE.md 11.4, hubspot-sync skill):
 - search / create / update **companies**; read company property definitions;
@@ -58,7 +59,7 @@ class HubSpotClient:
         clock: Callable[[], float] = time.monotonic,
     ) -> None:
         if not token:
-            raise HubSpotError("HUBSPOT_PRIVATE_APP_TOKEN is not set")
+            raise HubSpotError("set HUBSPOT_SERVICE_KEY (or HUBSPOT_PRIVATE_APP_TOKEN) in .env")
         if daily_limit <= 0:
             raise HubSpotQuotaError(
                 "HUBSPOT_DAILY_REQUEST_LIMIT not configured; set it from docs/quotas.md"

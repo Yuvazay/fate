@@ -93,7 +93,7 @@ def news_fetcher(esg_html: str, pub_days_ago: float = 2) -> PoliteFetcher:
     def handler(method, url, kw):
         if url.endswith("/robots.txt"):
             return FakeResponse(404)
-        if "news.google.com" in url:
+        if "bing.com/news" in url:
             return FakeResponse(raw=RSS_TEMPLATE.format(pub=pub).encode())
         if url == "https://fixture-realty.test/esg":
             return FakeResponse(text_body=esg_html)
@@ -235,7 +235,7 @@ def test_full_pipeline(sf, settings, fixture_copy: Path, tmp_path: Path) -> None
     assert (r1.new_signals, r1.irrelevant) == (1, 1)
     assert r2.new_signals == 1 and r2.duplicates == 2  # ESG change is new; news deduped
     assert r3.new_signals == 0 and r3.duplicates == 2
-    assert [s_.source for s_ in sigs] == ["google_news", "google_news", "esg_diff"]
+    assert [s_.source for s_ in sigs] == ["bing_news", "bing_news", "esg_diff"]
     assert sigs[1].signal_type == "irrelevant"
     assert snapshots == 2
     assert all(s_.timing_score is None for s_ in sigs)  # decayed timing is never stored

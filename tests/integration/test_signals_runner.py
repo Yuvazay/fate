@@ -115,7 +115,7 @@ def test_source_errors_are_isolated(sf, tmp_path) -> None:
     cs = companies(sf)
 
     def handler(url: str) -> FakeResponse:
-        if "news.google.com" in url:
+        if "bing.com/news" in url:
             return FakeResponse(500)
         raise RuntimeError("connection reset")
 
@@ -166,7 +166,7 @@ def test_dry_run_writes_nothing(sf, tmp_path) -> None:
     cs = companies(sf)
 
     def handler(url: str) -> FakeResponse:
-        if "news.google.com" in url:
+        if "bing.com/news" in url:
             return FakeResponse(
                 raw=RSS_TEMPLATE.format(pub="Sat, 05 Dec 2026 10:00:00 GMT").encode()
             )

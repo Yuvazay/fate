@@ -32,7 +32,7 @@ from radar.signals.dedupe import (
 )
 from radar.signals.esg_diff import content_hash, extract_main_text, meaningful_additions
 from radar.signals.jobs import AdzunaClient, AdzunaQuotaError, hiring_signal_type, relevant_postings
-from radar.signals.news import build_news_url, parse_feed
+from radar.signals.news import SOURCE_LABEL, build_news_url, parse_feed
 
 log = logging.getLogger(__name__)
 
@@ -76,8 +76,10 @@ def run_news(
     cache_dir: Path,
     summary: SignalSummary,
     dry_run: bool,
+    news_source: str = "bing",
 ) -> None:
-    url = build_news_url(company.name)
+    url = build_news_url(company.name, news_source)
+    label = SOURCE_LABEL[news_source]
     resp = fetcher.get(url)
     if resp.status_code != 200:
         summary.errors.append(f"{company.name}: news HTTP {resp.status_code}")
@@ -107,7 +109,7 @@ def run_news(
             llm,
             template,
             company=company.name,
-            source="google_news",
+            source=label,
             title=item.title,
             text=item.text,
             cache_key=key,
@@ -118,7 +120,7 @@ def run_news(
             signal_type=cls.signal_type,
             title=item.title,
             url=item.url,
-            source="google_news",
+            source=label,
             published_at=item.published_at,
             llm_confidence=Decimal(str(cls.confidence)),
             summary=cls.summary,
@@ -254,6 +256,7 @@ def run_signals(
     cache_dir: Path,
     sources: tuple[str, ...] = ("news", "esg", "jobs"),
     dry_run: bool = False,
+    news_source: str = "bing",
 ) -> SignalSummary:
     """Run each source for each company. Stops cleanly (keeping progress) on a quota stop."""
     summary = SignalSummary()
@@ -274,6 +277,7 @@ def run_signals(
                         cache_dir=cache_dir,
                         summary=summary,
                         dry_run=dry_run,
+                        news_source=news_source,
                     ),
                 )
             )
