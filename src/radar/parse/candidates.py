@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import re
 
-PAGE_SELECTION_VERSION = "ps-v1"
+PAGE_SELECTION_VERSION = "ps-v2"
 DEFAULT_TOP_K = 3
 DEFAULT_CONTEXT = 1
 
@@ -81,6 +81,12 @@ GROUP_KEYWORDS: dict[str, dict[str, int]] = {
         "independent assessment": 3,
         "manually": 2,
         "data collection": 2,
+        # ps-v2: pages that only say data is estimated / compiled, or that the BRSR was not
+        # assessed, were never sent (eval 2026-12-07, Lotuscare data note).
+        "estimated": 2,
+        "compiled": 2,
+        "independently assessed": 3,
+        "not been independently": 3,
     },
 }
 
