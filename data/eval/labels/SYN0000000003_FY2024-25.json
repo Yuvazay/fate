@@ -1,0 +1,111 @@
+{
+  "file_hash": "dfdb659798f41a49129981dc67982f81171c05afab27be6a03e9e8672c5d9c09",
+  "labelled_by": "generator (synthetic ground truth)",
+  "fields": {
+    "sector": {
+      "status": "found",
+      "value": "Manufacture of cement and clinker",
+      "page": 2
+    },
+    "states_countries_of_operation": {
+      "status": "found",
+      "value": "Pan-India",
+      "page": 2
+    },
+    "facility_count_national": {
+      "status": "found",
+      "value": "13",
+      "page": 2
+    },
+    "facility_count_international": {
+      "status": "found",
+      "value": "0",
+      "page": 2
+    },
+    "total_energy_consumption": {
+      "status": "found",
+      "value": "4,82,30,000",
+      "unit": "GJ",
+      "page": 4,
+      "prev_year_value": "4,61,10,000"
+    },
+    "renewable_energy_consumption": {
+      "status": "found",
+      "value": "21,70,350",
+      "unit": "GJ",
+      "page": 4,
+      "prev_year_value": "16,50,000"
+    },
+    "energy_intensity": {
+      "status": "found",
+      "value": "3.4",
+      "unit": "GJ per tonne of cement",
+      "page": 4
+    },
+    "scope1_emissions": {
+      "status": "found",
+      "value": "38,40,000",
+      "unit": "tCO2e",
+      "page": 5
+    },
+    "scope2_emissions": {
+      "status": "found",
+      "value": "4,10,000",
+      "unit": "tCO2e",
+      "page": 5
+    },
+    "water_withdrawal": {
+      "status": "found",
+      "value": "29,50,000",
+      "unit": "kL",
+      "page": 5,
+      "prev_year_value": "30,10,000"
+    },
+    "waste_generated": {
+      "status": "found",
+      "value": "18,400",
+      "unit": "t",
+      "page": 5
+    },
+    "facility_count_total": {
+      "status": "not_disclosed"
+    },
+    "facility_count_plants": {
+      "status": "not_disclosed"
+    },
+    "facility_count_offices": {
+      "status": "not_disclosed"
+    },
+    "iso_14001": {
+      "status": "found",
+      "value": "Yes",
+      "page": 6
+    },
+    "iso_45001": {
+      "status": "found",
+      "value": "Yes",
+      "page": 6
+    },
+    "iso_50001": {
+      "status": "found",
+      "value": "Yes",
+      "page": 6
+    },
+    "green_building_certification": {
+      "status": "not_disclosed"
+    },
+    "sustainability_targets": {
+      "status": "found",
+      "value": "reduce specific CO2 emissions by 20% by 2030",
+      "page": 6
+    },
+    "assurance_status": {
+      "status": "found",
+      "value": "Reasonable assurance of BRSR Core by Example Assurance LLP",
+      "page": 6
+    },
+    "data_collection_notes": {
+      "status": "not_disclosed"
+    }
+  }
+}

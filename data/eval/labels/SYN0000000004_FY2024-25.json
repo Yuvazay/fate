@@ -1,0 +1,102 @@
+{
+  "file_hash": "d7adf8d849c766fcaca0930c97b731f3b94c47bad6c7bf9e0c56ad56d39fc806",
+  "labelled_by": "generator (synthetic ground truth)",
+  "fields": {
+    "sector": {
+      "status": "found",
+      "value": "Multi-specialty hospital chain",
+      "page": 2
+    },
+    "states_countries_of_operation": {
+      "status": "found",
+      "value": "4 states in India",
+      "page": 2
+    },
+    "facility_count_national": {
+      "status": "found",
+      "value": "22",
+      "page": 2
+    },
+    "facility_count_international": {
+      "status": "found",
+      "value": "Nil",
+      "page": 2
+    },
+    "total_energy_consumption": {
+      "status": "found",
+      "value": "3,10,500",
+      "unit": "GJ",
+      "page": 4,
+      "prev_year_value": "2,96,000"
+    },
+    "renewable_energy_consumption": {
+      "status": "found",
+      "value": "Nil",
+      "unit": "GJ",
+      "page": 4
+    },
+    "energy_intensity": {
+      "status": "found",
+      "value": "1.9",
+      "unit": "GJ per bed-day",
+      "page": 4
+    },
+    "scope1_emissions": {
+      "status": "found",
+      "value": "6,200",
+      "unit": "tCO2e",
+      "page": 5
+    },
+    "scope2_emissions": {
+      "status": "found",
+      "value": "58,400",
+      "unit": "tCO2e",
+      "page": 5
+    },
+    "water_withdrawal": {
+      "status": "found",
+      "value": "8,45,000",
+      "unit": "kL",
+      "page": 5,
+      "prev_year_value": "8,12,000"
+    },
+    "waste_generated": {
+      "status": "found",
+      "value": "2,210",
+      "unit": "t",
+      "page": 5
+    },
+    "facility_count_total": {
+      "status": "not_disclosed"
+    },
+    "facility_count_plants": {
+      "status": "not_disclosed"
+    },
+    "facility_count_offices": {
+      "status": "not_disclosed"
+    },
+    "iso_14001": {
+      "status": "not_disclosed"
+    },
+    "iso_45001": {
+      "status": "not_disclosed"
+    },
+    "iso_50001": {
+      "status": "not_disclosed"
+    },
+    "green_building_certification": {
+      "status": "not_disclosed"
+    },
+    "sustainability_targets": {
+      "status": "not_disclosed"
+    },
+    "assurance_status": {
+      "status": "not_disclosed"
+    },
+    "data_collection_notes": {
+      "status": "found",
+      "value": "Water consumption data for 6 hospitals is estimated based on billing records.",
+      "page": 6
+    }
+  }
+}

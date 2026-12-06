@@ -1,0 +1,113 @@
+{
+  "file_hash": "8d462c45dd2311b7f2d7cec92f8d5a370c0ef8cc3a1006e0712087ec2027ffe5",
+  "labelled_by": "generator (synthetic ground truth)",
+  "fields": {
+    "sector": {
+      "status": "found",
+      "value": "Hotels and resorts",
+      "page": 2
+    },
+    "states_countries_of_operation": {
+      "status": "found",
+      "value": "9 states in India and 1 country",
+      "page": 2
+    },
+    "facility_count_national": {
+      "status": "found",
+      "value": "31",
+      "page": 2
+    },
+    "facility_count_international": {
+      "status": "found",
+      "value": "2",
+      "page": 2
+    },
+    "total_energy_consumption": {
+      "status": "found",
+      "value": "2,64,000",
+      "unit": "GJ",
+      "page": 4,
+      "prev_year_value": "2,51,000"
+    },
+    "renewable_energy_consumption": {
+      "status": "found",
+      "value": "79,200",
+      "unit": "GJ",
+      "page": 4,
+      "prev_year_value": "70,300"
+    },
+    "energy_intensity": {
+      "status": "found",
+      "value": "0.42",
+      "unit": "GJ per guest night",
+      "page": 4
+    },
+    "scope1_emissions": {
+      "status": "found",
+      "value": "4,100",
+      "unit": "tCO2e",
+      "page": 5
+    },
+    "scope2_emissions": {
+      "status": "found",
+      "value": "39,900",
+      "unit": "tCO2e",
+      "page": 5
+    },
+    "water_withdrawal": {
+      "status": "found",
+      "value": "7,02,000",
+      "unit": "kL",
+      "page": 5,
+      "prev_year_value": "6,88,000"
+    },
+    "waste_generated": {
+      "status": "found",
+      "value": "1,960",
+      "unit": "t",
+      "page": 5
+    },
+    "facility_count_total": {
+      "status": "found",
+      "value": "33",
+      "page": 2
+    },
+    "facility_count_plants": {
+      "status": "found",
+      "value": "0",
+      "page": 2
+    },
+    "facility_count_offices": {
+      "status": "found",
+      "value": "33",
+      "page": 2
+    },
+    "iso_14001": {
+      "status": "found",
+      "value": "Yes",
+      "page": 6
+    },
+    "iso_45001": {
+      "status": "not_disclosed"
+    },
+    "iso_50001": {
+      "status": "not_disclosed"
+    },
+    "green_building_certification": {
+      "status": "found",
+      "value": "GRIHA 4 star",
+      "page": 6
+    },
+    "sustainability_targets": {
+      "status": "found",
+      "value": "net zero by 2045",
+      "page": 6
+    },
+    "assurance_status": {
+      "status": "not_disclosed"
+    },
+    "data_collection_notes": {
+      "status": "not_disclosed"
+    }
+  }
+}

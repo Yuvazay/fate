@@ -1,0 +1,111 @@
+{
+  "file_hash": "cabde68ab89c6371195a417e5affc13a06b79d9e913a4f51f82bd0afad0673d9",
+  "labelled_by": "generator (synthetic ground truth)",
+  "fields": {
+    "sector": {
+      "status": "found",
+      "value": "Manufacture of pharmaceutical formulations",
+      "page": 2
+    },
+    "states_countries_of_operation": {
+      "status": "found",
+      "value": "12 states in India and 14 countries",
+      "page": 2
+    },
+    "facility_count_national": {
+      "status": "found",
+      "value": "9",
+      "page": 2
+    },
+    "facility_count_international": {
+      "status": "found",
+      "value": "2",
+      "page": 2
+    },
+    "total_energy_consumption": {
+      "status": "found",
+      "value": "18,45,000",
+      "unit": "GJ",
+      "page": 5,
+      "prev_year_value": "17,12,000"
+    },
+    "renewable_energy_consumption": {
+      "status": "found",
+      "value": "2,21,400",
+      "unit": "GJ",
+      "page": 4,
+      "prev_year_value": "1,60,000"
+    },
+    "energy_intensity": {
+      "status": "found",
+      "value": "4.6",
+      "unit": "GJ per crore of turnover",
+      "page": 5
+    },
+    "scope1_emissions": {
+      "status": "found",
+      "value": "88,300",
+      "unit": "tCO2e",
+      "page": 5
+    },
+    "scope2_emissions": {
+      "status": "found",
+      "value": "2,01,500",
+      "unit": "tCO2e",
+      "page": 5
+    },
+    "water_withdrawal": {
+      "status": "found",
+      "value": "16,60,000",
+      "unit": "kL",
+      "page": 5,
+      "prev_year_value": "15,90,000"
+    },
+    "waste_generated": {
+      "status": "found",
+      "value": "9,900",
+      "unit": "t",
+      "page": 5
+    },
+    "facility_count_total": {
+      "status": "not_disclosed"
+    },
+    "facility_count_plants": {
+      "status": "not_disclosed"
+    },
+    "facility_count_offices": {
+      "status": "not_disclosed"
+    },
+    "iso_14001": {
+      "status": "found",
+      "value": "Yes",
+      "page": 6
+    },
+    "iso_45001": {
+      "status": "found",
+      "value": "Yes",
+      "page": 6
+    },
+    "iso_50001": {
+      "status": "not_disclosed"
+    },
+    "green_building_certification": {
+      "status": "not_disclosed"
+    },
+    "sustainability_targets": {
+      "status": "found",
+      "value": "net zero by 2045",
+      "page": 6
+    },
+    "assurance_status": {
+      "status": "found",
+      "value": "Limited assurance by Example Assurance LLP",
+      "page": 6
+    },
+    "data_collection_notes": {
+      "status": "found",
+      "value": "Waste data for two contract sites is compiled manually.",
+      "page": 6
+    }
+  }
+}

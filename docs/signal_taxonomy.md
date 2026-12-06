@@ -21,16 +21,15 @@ they match. Add a type only by updating both, the classifier prompt and the test
 
 ## Sources (top-25 accounts only)
 
-> **Open decision (found 2026-12-07):** `https://news.google.com/robots.txt` says
-> `User-agent: *` / `Disallow: /` and only allows the home, topics, stories, publications and
-> about pages. `/rss/search` is therefore disallowed, and hard rule 8 (respect robots.txt) wins
-> over the CLAUDE.md 10.1 choice of source. The fetcher checks robots.txt on every run, so the
-> news source currently skips every company with "robots.txt disallows ...". The owner needs to
-> choose a replacement that allows automated access (for example company IR press-release
-> feeds or publisher RSS feeds whose robots.txt permits it), then update this file and
-> `signals/news.py` together.
+> **Decision (2026-12-07):** `https://news.google.com/robots.txt` disallows `/rss/search`
+> for all bots (`User-agent: *` / `Disallow: /`), and hard rule 8 wins over the CLAUDE.md 10.1
+> choice. The news source is therefore **Bing News RSS** (`NEWS_SOURCE=bing`), whose robots.txt
+> allows `/news/search`. GDELT was also robots-allowed but rate-limited every request from this
+> network. `NEWS_SOURCE=google_news` still exists; the fetcher checks robots.txt on every run
+> and skips it. Signals from Bing are stored with `source='bing_news'`.
 
-1. **News** — Google News RSS (blocked by robots.txt, see above), query `"<company>" (campus OR facility OR expansion OR
+1. **News** — Bing News RSS (India market, `setmkt=en-IN`), redirect links unwrapped to the
+   publisher URL; query `"<company>" (campus OR facility OR expansion OR
    "sustainability report" OR ESG OR "net zero" OR energy OR plant)`, India edition. At most 10
    newest items per company per run; items older than 90 days are skipped (they would score 0).
 2. **ESG page diff** — `companies.esg_page_url`. The first fetch stores a baseline snapshot.

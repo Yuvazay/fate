@@ -1,0 +1,109 @@
+{
+  "file_hash": "ece6acb60198fe5e20ec7c44df684608da6032aca7a79459de45f70786f99bdd",
+  "labelled_by": "generator (synthetic ground truth)",
+  "fields": {
+    "sector": {
+      "status": "found",
+      "value": "Manufacture of automobile components",
+      "page": 2
+    },
+    "states_countries_of_operation": {
+      "status": "found",
+      "value": "7 states in India and 2 countries",
+      "page": 2
+    },
+    "facility_count_national": {
+      "status": "found",
+      "value": "20",
+      "page": 2
+    },
+    "facility_count_international": {
+      "status": "found",
+      "value": "3",
+      "page": 2
+    },
+    "total_energy_consumption": {
+      "status": "found",
+      "value": "12,60,000",
+      "unit": "GJ",
+      "page": 4,
+      "prev_year_value": "11,94,000"
+    },
+    "renewable_energy_consumption": {
+      "status": "found",
+      "value": "3,78,000",
+      "unit": "GJ",
+      "page": 4,
+      "prev_year_value": "3,01,000"
+    },
+    "energy_intensity": {
+      "status": "found",
+      "value": "2.1",
+      "unit": "GJ per lakh of turnover",
+      "page": 4
+    },
+    "scope1_emissions": {
+      "status": "found",
+      "value": "61,200",
+      "unit": "tCO2e",
+      "page": 5
+    },
+    "scope2_emissions": {
+      "status": "found",
+      "value": "1,72,000",
+      "unit": "tCO2e",
+      "page": 5
+    },
+    "water_withdrawal": {
+      "status": "found",
+      "value": "11,80,000",
+      "unit": "kL",
+      "page": 5,
+      "prev_year_value": "11,50,000"
+    },
+    "waste_generated": {
+      "status": "found",
+      "value": "7,300",
+      "unit": "t",
+      "page": 5
+    },
+    "facility_count_total": {
+      "status": "not_disclosed"
+    },
+    "facility_count_plants": {
+      "status": "not_disclosed"
+    },
+    "facility_count_offices": {
+      "status": "not_disclosed"
+    },
+    "iso_14001": {
+      "status": "found",
+      "value": "Yes",
+      "page": 6
+    },
+    "iso_45001": {
+      "status": "found",
+      "value": "Yes",
+      "page": 6
+    },
+    "iso_50001": {
+      "status": "found",
+      "value": "Yes",
+      "page": 6
+    },
+    "green_building_certification": {
+      "status": "not_disclosed"
+    },
+    "sustainability_targets": {
+      "status": "found",
+      "value": "net zero by 2050",
+      "page": 6
+    },
+    "assurance_status": {
+      "status": "not_disclosed"
+    },
+    "data_collection_notes": {
+      "status": "not_disclosed"
+    }
+  }
+}

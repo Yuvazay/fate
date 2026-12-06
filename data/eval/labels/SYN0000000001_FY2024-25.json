@@ -1,0 +1,107 @@
+{
+  "file_hash": "64521d1477f99c0a577d31c2c1764d3f3e659aa6cbfca700af75f41c29397d06",
+  "labelled_by": "generator (synthetic ground truth)",
+  "fields": {
+    "sector": {
+      "status": "found",
+      "value": "Development and leasing of commercial office parks",
+      "page": 2
+    },
+    "states_countries_of_operation": {
+      "status": "found",
+      "value": "6 states in India",
+      "page": 2
+    },
+    "facility_count_national": {
+      "status": "found",
+      "value": "64",
+      "page": 2
+    },
+    "facility_count_international": {
+      "status": "found",
+      "value": "Nil",
+      "page": 2
+    },
+    "total_energy_consumption": {
+      "status": "found",
+      "value": "2,05,200",
+      "unit": "GJ",
+      "page": 4,
+      "prev_year_value": "1,88,400"
+    },
+    "renewable_energy_consumption": {
+      "status": "found",
+      "value": "20,520",
+      "unit": "GJ",
+      "page": 4,
+      "prev_year_value": "15,100"
+    },
+    "energy_intensity": {
+      "status": "found",
+      "value": "0.019",
+      "unit": "GJ per sq ft of leased area",
+      "page": 4
+    },
+    "scope1_emissions": {
+      "status": "found",
+      "value": "1,850",
+      "unit": "tCO2e",
+      "page": 5
+    },
+    "scope2_emissions": {
+      "status": "found",
+      "value": "41,200",
+      "unit": "tCO2e",
+      "page": 5
+    },
+    "water_withdrawal": {
+      "status": "found",
+      "value": "5,12,000",
+      "unit": "kL",
+      "page": 5,
+      "prev_year_value": "4,98,000"
+    },
+    "waste_generated": {
+      "status": "found",
+      "value": "1,310",
+      "unit": "t",
+      "page": 5
+    },
+    "facility_count_total": {
+      "status": "not_disclosed"
+    },
+    "facility_count_plants": {
+      "status": "not_disclosed"
+    },
+    "facility_count_offices": {
+      "status": "not_disclosed"
+    },
+    "iso_14001": {
+      "status": "not_disclosed"
+    },
+    "iso_45001": {
+      "status": "not_disclosed"
+    },
+    "iso_50001": {
+      "status": "not_disclosed"
+    },
+    "green_building_certification": {
+      "status": "found",
+      "value": "IGBC Platinum",
+      "page": 6
+    },
+    "sustainability_targets": {
+      "status": "found",
+      "value": "net zero operational emissions by 2040",
+      "page": 6
+    },
+    "assurance_status": {
+      "status": "found",
+      "value": "Reasonable assurance of BRSR Core by Example Assurance LLP",
+      "page": 6
+    },
+    "data_collection_notes": {
+      "status": "not_disclosed"
+    }
+  }
+}

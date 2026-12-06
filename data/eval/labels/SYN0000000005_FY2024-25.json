@@ -1,0 +1,101 @@
+{
+  "file_hash": "8c0152b4a588542c3068e78c3ea4b753e1e1a569f92e2bfc0cf5cd3ec502b518",
+  "labelled_by": "generator (synthetic ground truth)",
+  "fields": {
+    "sector": {
+      "status": "found",
+      "value": "Retail chain of hypermarkets and supermarkets",
+      "page": 2
+    },
+    "states_countries_of_operation": {
+      "status": "found",
+      "value": "11 states in India",
+      "page": 2
+    },
+    "facility_count_national": {
+      "status": "found",
+      "value": "148",
+      "page": 2
+    },
+    "facility_count_international": {
+      "status": "found",
+      "value": "Nil",
+      "page": 2
+    },
+    "total_energy_consumption": {
+      "status": "found",
+      "value": "9,20,00,000",
+      "unit": "kWh",
+      "page": 4,
+      "prev_year_value": "8,65,00,000"
+    },
+    "renewable_energy_consumption": {
+      "status": "found",
+      "value": "46,00,000",
+      "unit": "kWh",
+      "page": 4,
+      "prev_year_value": "21,00,000"
+    },
+    "energy_intensity": {
+      "status": "found",
+      "value": "28",
+      "unit": "kWh per sq ft of retail area",
+      "page": 4
+    },
+    "scope1_emissions": {
+      "status": "found",
+      "value": "2,900",
+      "unit": "tCO2e",
+      "page": 5
+    },
+    "scope2_emissions": {
+      "status": "found",
+      "value": "71,500",
+      "unit": "tCO2e",
+      "page": 5
+    },
+    "water_withdrawal": {
+      "status": "found",
+      "value": "6,40,000",
+      "unit": "kL",
+      "page": 5,
+      "prev_year_value": "6,10,000"
+    },
+    "waste_generated": {
+      "status": "found",
+      "value": "5,400",
+      "unit": "t",
+      "page": 5
+    },
+    "facility_count_total": {
+      "status": "not_disclosed"
+    },
+    "facility_count_plants": {
+      "status": "not_disclosed"
+    },
+    "facility_count_offices": {
+      "status": "not_disclosed"
+    },
+    "iso_14001": {
+      "status": "not_disclosed"
+    },
+    "iso_45001": {
+      "status": "not_disclosed"
+    },
+    "iso_50001": {
+      "status": "not_disclosed"
+    },
+    "green_building_certification": {
+      "status": "not_disclosed"
+    },
+    "sustainability_targets": {
+      "status": "not_disclosed"
+    },
+    "assurance_status": {
+      "status": "not_disclosed"
+    },
+    "data_collection_notes": {
+      "status": "not_disclosed"
+    }
+  }
+}

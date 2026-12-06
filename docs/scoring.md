@@ -7,8 +7,9 @@ and the scoring tests (see the `scoring-rules` skill). Old scores are never rewr
 
 Current versions: **fit-v1**, **timing-v1**.
 
-> The weights and target lists below are the CLAUDE.md 9.1 *starting* values. The owner has
-> not yet confirmed them (CLAUDE.md 18). Confirm or replace, then bump `fit-v2`.
+> **Decision (2026-12-07, delegated by the owner in chat):** keep the CLAUDE.md 9.1 starting
+> weights and the target-sector list below unchanged as `fit-v1`. Revisit after the first real
+> eval; any change becomes `fit-v2` with a changelog line here.
 
 ## Fit score (0–100)
 
@@ -62,4 +63,5 @@ decayed value is never stored on the signal row. Base scores and half-lives:
 | Anything else | any | `ignore` |
 
 ## Changelog
-- 2026-12-07 — fit-v1, timing-v1: initial rules from CLAUDE.md 9 starting weights.
+- 2026-12-07 — fit-v1, timing-v1: initial rules from CLAUDE.md 9 starting weights; confirmed
+  unchanged (delegated decision).
