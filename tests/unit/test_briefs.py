@@ -104,7 +104,11 @@ def test_unapproved_and_missing_files(tmp_path) -> None:
     assert not parse_value_props("## Module: X\n- source: https://x.test\n").approved
     assert not load_value_props(tmp_path / "missing.md").approved
     shipped = load_value_props(PROJECT_ROOT / "docs" / "facilio_value_props.md")
-    assert not shipped.approved and shipped.modules == []  # owner must fill and approve it
+    # Every shipped module/case study must cite a page on facilio.com, with no parse problems.
+    assert shipped.approved and shipped.modules and not shipped.problems
+    for m in shipped.modules:
+        assert m.source.startswith("https://facilio.com/") and m.claims and m.needs
+    assert all(c.url.startswith("https://facilio.com/case-study/") for c in shipped.case_studies)
 
 
 def test_unknown_needs_reported() -> None:
